@@ -46,10 +46,18 @@ function App() {
             <div className="pokemon-card">
               <img src={pokemon.image} alt={pokemon.name} />
               <h2>{pokemon.name.toUpperCase()} (# {pokemon.id})</h2>
+
+              <div className="type-container">
+                {pokemon.types.map((type) => (
+                    <span key={type} className={`type-badge ${type}`}>
+                {type}
+              </span>
+                ))}
+              </div>
+
               <div className="attributes">
-                <p><strong>Height:</strong> {pokemon.height / 10} m</p>
-                <p><strong>Weight:</strong> {pokemon.weight / 10} kg</p>
-                <p><strong>Types:</strong> {pokemon.types.join(', ')}</p>
+                <p><strong>Height</strong> {pokemon.height / 10} m</p>
+                <p><strong>Weight</strong> {pokemon.weight / 10} kg</p>
               </div>
             </div>
         )}
