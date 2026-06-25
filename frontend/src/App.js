@@ -39,7 +39,7 @@ function App() {
           <button type="submit">Search</button>
         </form>
 
-        {loading && <p>Loading...</p>}
+        {loading && <p className="status-text">Loading...</p>}
         {error && <p className="error">{error}</p>}
 
         {pokemon && (

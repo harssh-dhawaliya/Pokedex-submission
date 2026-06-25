@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
 
 body {
-  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  background: linear-gradient(135deg, #ff4b4b 0%, #b30000 100%);
   min-height: 100vh;
   margin: 0;
   color: #333;
@@ -16,9 +16,11 @@ body {
 
 h1 {
   font-weight: 800;
-  color: #333;
+  color: #ffffff;
   margin-bottom: 30px;
-  letter-spacing: 1px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 .search-form {
@@ -32,53 +34,84 @@ input {
   padding: 12px 20px;
   width: 65%;
   font-size: 16px;
-  border: 2px solid #e0e0e0;
+  border: none;
   border-radius: 30px;
   outline: none;
-  transition: border-color 0.3s;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s, box-shadow 0.3s;
 }
 
 input:focus {
-  border-color: #ef5350;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 button {
   padding: 12px 25px;
   font-size: 16px;
   font-weight: bold;
-  background-color: #ef5350;
+  background-color: #2c3e50;
   color: white;
   border: none;
   border-radius: 30px;
   cursor: pointer;
-  box-shadow: 0 4px 6px rgba(239, 83, 80, 0.3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
   transition: background-color 0.3s, transform 0.1s;
 }
 
 button:hover {
-  background-color: #d32f2f;
+  background-color: #1a252f;
 }
 
 button:active {
   transform: scale(0.95);
 }
 
-.error {
-  color: #d32f2f;
+.error, .status-text {
+  color: #ffffff;
   font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
 }
 
 .pokemon-card {
   background: white;
   border-radius: 20px;
   padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s ease;
   margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* This adds the faint Pokeball watermark inside the card */
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 250px;
+  height: 250px;
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/53/Pok%C3%A9_Ball_icon.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.04;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .pokemon-card:hover {
   transform: translateY(-5px);
+}
+
+/* Ensure the Pokemon image and text stay above the watermark */
+.pokemon-card img,
+.pokemon-card h2,
+.pokemon-card .type-container,
+.pokemon-card .attributes {
+  position: relative;
+  z-index: 1;
 }
 
 .pokemon-card img {
